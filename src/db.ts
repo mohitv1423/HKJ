@@ -68,6 +68,42 @@ export const db = {
       if (!res.ok) return false;
       const serverData = await res.json();
       
+      // Prevent data loss if server database was restarted/reseeded (which happens because container is ephemeral)
+      // but client browser still has local storage containing custom users, groups, or expenses.
+      const localUsers = this.getUsers();
+      const localGroups = this.getGroups();
+      const localExpenses = this.getExpenses();
+      const localSettlements = this.getSettlements();
+      const localAuditLogs = this.getAuditLogs();
+      const localSettings = this.getSettings();
+
+      const serverUsers = serverData.users || [];
+      const serverGroups = serverData.groups || [];
+      const serverExpenses = serverData.expenses || [];
+      const serverSettlements = serverData.settlements || [];
+      const serverAuditLogs = serverData.audit_logs || [];
+
+      // If the server has no groups or only has the single seeded admin user, but the browser has custom users/groups,
+      // it means the server SQLite has been wiped/reset. Restore the server from the browser's persistent localStorage!
+      const serverIsReset = 
+        (serverGroups.length === 0 && localGroups.length > 0) || 
+        (serverUsers.length <= 1 && localUsers.length > 1) ||
+        (serverExpenses.length === 0 && localExpenses.length > 0);
+
+      if (serverIsReset) {
+        console.log('[Sync] Server database appears to be empty/reset. Restoring server data from client persistent localStorage...');
+        // Sync everything up to the server
+        await this.pushToServer('users', localUsers);
+        await this.pushToServer('groups', localGroups);
+        await this.pushToServer('expenses', localExpenses);
+        await this.pushToServer('settlements', localSettlements);
+        await this.pushToServer('audit_logs', localAuditLogs);
+        if (localSettings) {
+          await this.pushToServer('settings', localSettings);
+        }
+        return false;
+      }
+
       let changed = false;
       
       // Compare and update local storage for each table if different

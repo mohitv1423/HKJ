@@ -1,3 +1,153 @@
 @import "tailwindcss";
 
 @variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================
+   GLOBAL DARK MODE SYSTEM OVERRIDES
+   ========================================================== */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #0f172a !important; /* deep dark slate */
+  color: #f1f5f9 !important;
+}
+
+/* Base structural surfaces */
+.dark .bg-white {
+  background-color: #1e293b !important; /* dark slate-800 card background */
+}
+
+.dark .bg-gray-50 {
+  background-color: #0f172a !important; /* dark slate-900 app background */
+}
+
+.dark .bg-gray-100 {
+  background-color: #334155 !important; /* dark slate-700 background */
+}
+
+.dark .bg-gray-200 {
+  background-color: #475569 !important;
+}
+
+/* Specific component overrides */
+.dark .text-gray-900 {
+  color: #f8fafc !important; /* slate-50 */
+}
+
+.dark .text-gray-800 {
+  color: #f1f5f9 !important; /* slate-100 */
+}
+
+.dark .text-gray-700 {
+  color: #cbd5e1 !important; /* slate-300 */
+}
+
+.dark .text-gray-600 {
+  color: #94a3b8 !important; /* slate-400 */
+}
+
+.dark .text-gray-500 {
+  color: #64748b !important; /* slate-500 */
+}
+
+.dark .text-gray-400 {
+  color: #475569 !important; /* slate-600 */
+}
+
+/* Border styles */
+.dark .border-gray-100,
+.dark .border-gray-150,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+  border-color: #334155 !important; /* dark slate-700 border */
+}
+
+/* Inputs, textareas, and selects */
+.dark input, 
+.dark select, 
+.dark textarea {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+.dark input::placeholder {
+  color: #475569 !important;
+}
+
+.dark input:focus, 
+.dark select:focus, 
+.dark textarea:focus {
+  border-color: #10b981 !important; /* emerald-500 focus indicator */
+}
+
+/* Table rows & divider elements */
+.dark .divide-gray-100 > * + *,
+.dark .divide-gray-200 > * + * {
+  border-color: #334155 !important;
+}
+
+.dark .divide-y > * + * {
+  border-color: #334155 !important;
+}
+
+/* Dialogs & Modals styling */
+.dark .modal-content, 
+.dark [role="dialog"] {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Hover background states */
+.dark .hover\:bg-gray-50:hover {
+  background-color: #1e293b !important;
+}
+
+.dark .hover\:bg-gray-100:hover {
+  background-color: #334155 !important;
+}
+
+/* Subtle shadows */
+.dark .shadow-sm,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Badges adjustments */
+.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  color: #34d399 !important;
+}
+
+.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+  color: #60a5fa !important;
+}
+
+.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+  color: #fbbf24 !important;
+}
+
+.dark .bg-indigo-50 {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+  color: #818cf8 !important;
+}
+
+.dark .bg-purple-50 {
+  background-color: rgba(139, 92, 246, 0.1) !important;
+  color: #a78bfa !important;
+}
+
+.dark .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.1) !important;
+  color: #f87171 !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: #0f172a !important;
+}
