@@ -1,0 +1,8 @@
+{
+  "name": "Hisab Kr Jaldi",
+  "description": "A Splitwise clone with custom admin/user role-based authentication, temporary passwords, password reset workflows, groups, expense splitting, and receipt management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

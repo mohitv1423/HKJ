@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  hisab-kr-jaldi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hisab_kr_jaldi
+    restart: unless-stopped
+    ports:
+      - "3004:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+    volumes:
+      # Mounts the SQLite data directory to your home server host for continuous persistence
+      - ./data:/app/data
